@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Pelanggan;
 
 use App\Http\Controllers\Controller;
+use App\Models\Tarif;
 use App\Models\Transaksi;
 use App\Services\TransaksiService;
 use Illuminate\Http\RedirectResponse;
@@ -26,7 +27,11 @@ class TransaksiController extends Controller
         $barang = $request->user()->barang()->latest()->get()
             ->reject(fn ($b) => $b->sedangDititipkan());
 
-        return view('transaksi.create', ['barang' => $barang]);
+        return view('transaksi.create', [
+            'barang' => $barang,
+            'tarif' => Tarif::orderBy('maks_berat')->get(['id_tarif', 'ukuran', 'maks_berat', 'harga_per_hari']),
+            'ongkosJemput' => config('unitip.ongkos_jemput_per_km'),
+        ]);
     }
 
     public function store(Request $request): RedirectResponse

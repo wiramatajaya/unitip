@@ -18,14 +18,20 @@ class TransaksiController extends Controller
     public function index(Request $request): View
     {
         $status = $request->query('status');
+        $cari = trim((string) $request->query('cari'));
 
         return view('admin.transaksi.index', [
-            'transaksi' => Transaksi::with('pelanggan')
+            'transaksi' => Transaksi::with('pelanggan', 'detail.barang')
                 ->when($status, fn ($q) => $q->where('status', $status))
+                ->when($cari !== '', fn ($q) => $q->where(fn ($q) => $q
+                    ->where('kode_qr', 'like', "%{$cari}%")
+                    ->orWhere('id_transaksi', ltrim($cari, '#'))
+                    ->orWhereHas('pelanggan', fn ($q) => $q->where('nama', 'like', "%{$cari}%"))))
                 ->latest()
                 ->paginate(15)
                 ->withQueryString(),
             'status' => $status,
+            'cari' => $cari,
             'daftarStatus' => StatusTransaksi::cases(),
         ]);
     }

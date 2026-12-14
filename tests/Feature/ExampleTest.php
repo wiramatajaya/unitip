@@ -2,12 +2,19 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\TarifSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    public function test_tamu_diarahkan_ke_login(): void
+    use RefreshDatabase;
+
+    public function test_halaman_depan_tampil(): void
     {
-        $this->get('/')->assertRedirect(route('login'));
+        $this->withoutVite();
+        $this->seed(TarifSeeder::class);
+
+        $this->get('/')->assertOk()->assertSee('UniTip');
     }
 }
