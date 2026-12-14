@@ -28,5 +28,9 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call(TarifSeeder::class);
+
+        if (app()->environment('local')) {
+            $this->call(DemoSeeder::class);
+        }
     }
 }
