@@ -22,16 +22,16 @@
         @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition;
     }
     .btn-primary {
-        @apply btn bg-indigo-600 text-white hover:bg-indigo-700;
+        @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition bg-indigo-600 text-white hover:bg-indigo-700;
     }
     .btn-secondary {
-        @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+        @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
     }
     .btn-danger {
-        @apply btn bg-rose-600 text-white hover:bg-rose-700;
+        @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition bg-rose-600 text-white hover:bg-rose-700;
     }
     .btn-success {
-        @apply btn bg-emerald-600 text-white hover:bg-emerald-700;
+        @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition bg-emerald-600 text-white hover:bg-emerald-700;
     }
     .table {
         @apply w-full text-left text-sm;
