@@ -159,6 +159,34 @@ class AlurTitipanTest extends TestCase
         $this->assertSame(StatusTransaksi::Selesai, $transaksi->fresh()->status);
     }
 
+    public function test_admin_bisa_melihat_barang_titipan_pelanggan(): void
+    {
+        $transaksi = $this->ajukan();
+        $pembayaran = $this->bayar($transaksi);
+        $this->actingAs($this->admin)->post(route('admin.pembayaran.konfirmasi', $pembayaran));
+        $detail = $transaksi->detail()->first();
+        $barang = $detail->barang;
+
+        // Sudah lunas, barang belum masuk gudang: muncul di tab "akan masuk".
+        $this->actingAs($this->admin)->get(route('admin.barang.index', ['tab' => 'masuk']))
+            ->assertOk()->assertSee($barang->nama_barang);
+        $this->actingAs($this->admin)->get(route('admin.barang.index'))
+            ->assertOk()->assertDontSee($barang->nama_barang);
+
+        $this->actingAs($this->admin)->post(route('admin.transaksi.terima', $transaksi), [
+            'foto_kondisi' => [$detail->id_detail => UploadedFile::fake()->image('kondisi.jpg')],
+        ]);
+
+        $this->actingAs($this->admin)->get(route('admin.barang.index'))
+            ->assertOk()->assertSee($barang->nama_barang)->assertSee($this->pelanggan->nama);
+        $this->actingAs($this->admin)->get(route('admin.barang.index', ['cari' => 'tidak-ada-barang-ini']))
+            ->assertOk()->assertDontSee($barang->nama_barang);
+        $this->actingAs($this->admin)->get(route('admin.barang.show', $barang))
+            ->assertOk()->assertSee($barang->nama_barang)->assertSee($transaksi->fresh()->kode_qr);
+
+        $this->actingAs($this->pelanggan)->get(route('admin.barang.index'))->assertForbidden();
+    }
+
     public function test_terlambat_harus_bayar_denda_sebelum_ambil(): void
     {
         $transaksi = $this->ajukan();

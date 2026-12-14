@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\BarangController as AdminBarangController;
 use App\Http\Controllers\Admin\PembayaranController as AdminPembayaranController;
 use App\Http\Controllers\Admin\TarifController;
 use App\Http\Controllers\Admin\TransaksiController as AdminTransaksiController;
@@ -64,6 +65,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     Route::get('/pengambilan', [AdminTransaksiController::class, 'pengambilan'])->name('pengambilan');
     Route::post('/pengambilan', [AdminTransaksiController::class, 'prosesPengambilan'])->name('pengambilan.proses');
+
+    Route::get('/barang', [AdminBarangController::class, 'index'])->name('barang.index');
+    Route::get('/barang/{barang}', [AdminBarangController::class, 'show'])->name('barang.show');
 
     Route::get('/transaksi', [AdminTransaksiController::class, 'index'])->name('transaksi.index');
     Route::get('/transaksi/{transaksi}', [AdminTransaksiController::class, 'show'])->name('transaksi.show');
