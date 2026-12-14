@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\StatusTransaksi;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -56,6 +57,27 @@ class Transaksi extends Model
     public function pembayaran(): HasMany
     {
         return $this->hasMany(Pembayaran::class, 'id_transaksi', 'id_transaksi');
+    }
+
+    /**
+     * Transaksi yang belum selesai atau dibatalkan.
+     */
+    public function scopeAktif(Builder $query): Builder
+    {
+        return $query->whereNotIn('status', [StatusTransaksi::Selesai, StatusTransaksi::Dibatalkan]);
+    }
+
+    /**
+     * Sisa hari sampai tanggal rencana ambil. Negatif berarti terlambat.
+     */
+    public function sisaHari(): int
+    {
+        return (int) now()->startOfDay()->diffInDays($this->tgl_rencana_ambil->copy()->startOfDay(), false);
+    }
+
+    public function terlambat(): bool
+    {
+        return $this->status === StatusTransaksi::Disimpan && $this->sisaHari() < 0;
     }
 
     /**
