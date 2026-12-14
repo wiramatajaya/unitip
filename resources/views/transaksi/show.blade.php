@@ -1,5 +1,4 @@
 <x-layouts.app :title="'Titipan #'.$transaksi->id_transaksi">
-    @use('App\Enums\StatusTransaksi')
     @php
         $adaPending = $transaksi->pembayaran->contains(fn ($p) => $p->status === \App\Enums\StatusPembayaran::Pending);
     @endphp
@@ -61,7 +60,7 @@
         </div>
 
         <div class="space-y-6">
-            @if ($transaksi->kode_qr && in_array($transaksi->status, [StatusTransaksi::MenungguBarang, StatusTransaksi::Disimpan]))
+            @if ($transaksi->kode_qr && in_array($transaksi->status, [\App\Enums\StatusTransaksi::MenungguBarang, \App\Enums\StatusTransaksi::Disimpan]))
                 <div class="card text-center">
                     <h2 class="mb-2 text-lg font-semibold">Kode pengambilan</h2>
                     <p class="rounded-lg bg-slate-900 px-4 py-6 font-mono text-2xl font-bold tracking-widest text-white">{{ $transaksi->kode_qr }}</p>
@@ -74,15 +73,15 @@
                     Ada pembayaran yang menunggu konfirmasi admin.
                 </div>
             @else
-                @if ($transaksi->status === StatusTransaksi::MenungguPembayaran)
+                @if ($transaksi->status === \App\Enums\StatusTransaksi::MenungguPembayaran)
                     @include('transaksi.partials.form-bayar', ['jenis' => 'titip', 'judul' => 'Bayar titipan', 'jumlah' => $transaksi->total_biaya])
                 @endif
 
-                @if ($transaksi->status === StatusTransaksi::Disimpan && $dendaBerjalan > 0)
+                @if ($transaksi->status === \App\Enums\StatusTransaksi::Disimpan && $dendaBerjalan > 0)
                     @include('transaksi.partials.form-bayar', ['jenis' => 'denda', 'judul' => 'Bayar denda', 'jumlah' => $dendaBerjalan])
                 @endif
 
-                @if (in_array($transaksi->status, [StatusTransaksi::MenungguBarang, StatusTransaksi::Disimpan]))
+                @if (in_array($transaksi->status, [\App\Enums\StatusTransaksi::MenungguBarang, \App\Enums\StatusTransaksi::Disimpan]))
                     <div class="card">
                         <h2 class="mb-1 text-lg font-semibold">Perpanjang titipan</h2>
                         <p class="mb-4 text-xs text-slate-500">Biaya <x-rupiah :value="$transaksi->hargaHarian()" /> per hari.</p>

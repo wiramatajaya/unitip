@@ -1,6 +1,5 @@
 <x-layouts.app :title="'Transaksi #'.$transaksi->id_transaksi">
-    @use('App\Enums\StatusTransaksi')
-    @php $bisaTerima = $transaksi->status === StatusTransaksi::MenungguBarang; @endphp
+    @php $bisaTerima = $transaksi->status === \App\Enums\StatusTransaksi::MenungguBarang; @endphp
 
     <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
