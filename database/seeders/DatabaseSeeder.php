@@ -26,5 +26,7 @@ class DatabaseSeeder extends Seeder
             'username' => 'pelanggan',
             'nama' => 'Test Pelanggan',
         ]);
+
+        $this->call(TarifSeeder::class);
     }
 }
