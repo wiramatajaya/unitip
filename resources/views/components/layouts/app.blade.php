@@ -4,7 +4,7 @@
 <head>
     @include('partials.head', ['title' => $title])
 </head>
-<body class="min-h-screen bg-slate-50 font-sans text-slate-800" x-data="{ sidebar: false }">
+<body class="min-h-screen bg-sand font-sans text-slate-800" x-data="{ sidebar: false }">
     @php
         $user = auth()->user();
         $menu = $user->isAdmin()
@@ -45,9 +45,7 @@
     <div x-show="sidebar" x-cloak x-transition.opacity @click="sidebar = false" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm lg:hidden"></div>
 
     <aside :class="sidebar ? 'translate-x-0' : '-translate-x-full'"
-           class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col overflow-hidden bg-slate-950 text-slate-300 transition-transform duration-300 lg:translate-x-0">
-        <div class="pointer-events-none absolute -top-24 -left-24 size-72 rounded-full bg-brand-600/30 blur-3xl"></div>
-        <div class="pointer-events-none absolute -right-24 bottom-0 size-60 rounded-full bg-pink-500/10 blur-3xl"></div>
+           class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col overflow-hidden bg-campus text-slate-300 transition-transform duration-300 lg:translate-x-0">
 
         <div class="relative flex h-20 items-center justify-between px-6">
             <x-logo light />
@@ -57,22 +55,22 @@
         <nav class="relative flex-1 space-y-7 overflow-y-auto px-4 py-4">
             @foreach ($menu as $grup => $items)
                 <div>
-                    <p class="mb-2 px-3 text-[11px] font-bold tracking-widest text-slate-500 uppercase">{{ $grup }}</p>
+                    <p class="mb-2 px-3 text-[11px] font-bold tracking-[0.2em] text-brand-200/40 uppercase">{{ $grup }}</p>
                     <div class="space-y-1">
                         @foreach ($items as [$route, $label, $icon, $pola])
                             @php $aktif = request()->routeIs($pola); @endphp
                             <a href="{{ route($route) }}" @class([
                                 'group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition',
                                 'bg-white/10 text-white shadow-inner' => $aktif,
-                                'text-slate-400 hover:bg-white/5 hover:text-white' => ! $aktif,
+                                'text-brand-100/70 hover:bg-white/[0.07] hover:text-white' => ! $aktif,
                             ])>
                                 @if ($aktif)
-                                    <span class="absolute top-2 bottom-2 -left-4 w-1 rounded-r-full bg-brand-400"></span>
+                                    <span class="absolute top-2 bottom-2 -left-4 w-1 rounded-r-full bg-sun"></span>
                                 @endif
-                                <x-icon :name="$icon" :class="$aktif ? 'size-5 text-brand-300' : 'size-5'" />
+                                <x-icon :name="$icon" :class="$aktif ? 'size-5 text-sun' : 'size-5'" />
                                 <span class="flex-1">{{ $label }}</span>
                                 @if (($badge[$route] ?? 0) > 0)
-                                    <span class="grid h-5 min-w-5 place-items-center rounded-full bg-amber-400 px-1.5 text-[11px] font-bold text-slate-900">{{ $badge[$route] }}</span>
+                                    <span class="grid h-5 min-w-5 place-items-center rounded-full bg-sun px-1.5 text-[11px] font-bold text-brand-950">{{ $badge[$route] }}</span>
                                 @endif
                             </a>
                         @endforeach
@@ -84,10 +82,10 @@
         @unless ($user->isAdmin())
             <div class="relative m-4 overflow-hidden rounded-2xl bg-brand-gradient p-5 text-white">
                 <div class="absolute -top-6 -right-6 size-24 rounded-full bg-white/10"></div>
-                <x-icon name="sparkles" class="mb-3 size-6 text-amber-300" />
+                <x-icon name="sparkles" class="mb-3 size-6 text-sun" />
                 <p class="text-sm font-bold">Mau mudik atau KKN?</p>
                 <p class="mt-1 text-xs text-brand-100">Titipkan barang kosmu, kami jaga sampai kamu kembali.</p>
-                <a href="{{ route('transaksi.create') }}" class="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-brand-700 transition hover:bg-brand-50">
+                <a href="{{ route('transaksi.create') }}" class="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-sun px-3 py-1.5 text-xs font-bold text-brand-950 transition hover:bg-sun-600">
                     Titip sekarang <x-icon name="arrow-right" class="size-3.5" />
                 </a>
             </div>
@@ -98,7 +96,7 @@
                 <x-avatar :nama="$user->nama" />
                 <div class="min-w-0 flex-1">
                     <p class="truncate text-sm font-semibold text-white">{{ $user->nama }}</p>
-                    <p class="truncate text-xs text-slate-500">{{ '@'.$user->username }} · {{ ucfirst($user->role) }}</p>
+                    <p class="truncate text-xs text-white/40">{{ '@'.$user->username }} · {{ ucfirst($user->role) }}</p>
                 </div>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
@@ -111,7 +109,7 @@
     </aside>
 
     <div class="lg:pl-72">
-        <header class="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-slate-200/70 bg-white/80 px-4 backdrop-blur-xl sm:px-8">
+        <header class="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-slate-200/70 bg-white/75 px-4 backdrop-blur-xl sm:px-8">
             <button @click="sidebar = true" class="btn-ghost -ml-2 px-2 lg:hidden"><x-icon name="menu" /></button>
             <div class="hidden text-sm text-slate-500 sm:block">
                 {{ now()->translatedFormat('l, d F Y') }}

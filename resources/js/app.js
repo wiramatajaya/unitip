@@ -2,6 +2,8 @@ import Alpine from 'alpinejs';
 import QRCode from 'qrcode';
 import {
     ArcElement,
+    BarController,
+    BarElement,
     CategoryScale,
     Chart,
     DoughnutController,
@@ -13,8 +15,9 @@ import {
     Tooltip,
 } from 'chart.js';
 
-Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip, DoughnutController, ArcElement);
+Chart.register(BarController, BarElement, LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip, DoughnutController, ArcElement);
 Chart.defaults.font.family = "'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif";
+Chart.defaults.font.size = 11;
 Chart.defaults.color = '#64748b';
 
 const rupiah = (n) => 'Rp ' + Math.round(n).toLocaleString('id-ID');
@@ -26,7 +29,7 @@ function renderQr(root = document) {
         QRCode.toCanvas(canvas, canvas.dataset.qr, {
             width: Number(canvas.dataset.size || 220),
             margin: 1,
-            color: { dark: '#1e1b4b', light: '#ffffff' },
+            color: { dark: '#0c1a4b', light: '#ffffff' },
         });
     });
 }
@@ -46,8 +49,8 @@ function renderCharts() {
 
         if (cfg.type === 'line') {
             const gradient = ctx.createLinearGradient(0, 0, 0, canvas.parentElement.clientHeight || 280);
-            gradient.addColorStop(0, 'rgba(101, 34, 242, 0.28)');
-            gradient.addColorStop(1, 'rgba(101, 34, 242, 0)');
+            gradient.addColorStop(0, 'rgba(37, 82, 235, 0.28)');
+            gradient.addColorStop(1, 'rgba(37, 82, 235, 0)');
 
             new Chart(ctx, {
                 type: 'line',
@@ -55,7 +58,7 @@ function renderCharts() {
                     labels: cfg.labels,
                     datasets: [{
                         data: cfg.data,
-                        borderColor: '#6522f2',
+                        borderColor: '#2552eb',
                         backgroundColor: gradient,
                         borderWidth: 3,
                         fill: true,
@@ -63,7 +66,7 @@ function renderCharts() {
                         cubicInterpolationMode: 'monotone',
                         pointRadius: 0,
                         pointHoverRadius: 6,
-                        pointHoverBackgroundColor: '#6522f2',
+                        pointHoverBackgroundColor: '#2552eb',
                         pointHoverBorderColor: '#fff',
                         pointHoverBorderWidth: 3,
                     }],
@@ -73,7 +76,46 @@ function renderCharts() {
                     interaction: { intersect: false, mode: 'index' },
                     plugins: {
                         tooltip: {
-                            backgroundColor: '#0f172a',
+                            backgroundColor: '#0c1a4b',
+                            padding: 12,
+                            cornerRadius: 10,
+                            displayColors: false,
+                            callbacks: { label: (c) => rupiah(c.parsed.y) },
+                        },
+                    },
+                    scales: {
+                        x: { grid: { display: false }, border: { display: false } },
+                        y: {
+                            beginAtZero: true,
+                            border: { display: false },
+                            grid: { color: 'rgba(148, 163, 184, 0.15)' },
+                            ticks: { callback: (v) => (v >= 1000 ? `${v / 1000}rb` : v) },
+                        },
+                    },
+                },
+            });
+        }
+
+        if (cfg.type === 'bar') {
+            const max = Math.max(...cfg.data);
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: cfg.labels,
+                    datasets: [{
+                        data: cfg.data,
+                        backgroundColor: cfg.data.map((v, i) => (i === cfg.data.length - 1 ? '#fbbf24' : (v === max ? '#2552eb' : 'rgba(37, 82, 235, 0.22)'))),
+                        hoverBackgroundColor: '#2552eb',
+                        borderRadius: 8,
+                        borderSkipped: false,
+                        maxBarThickness: 34,
+                    }],
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: {
+                            backgroundColor: '#0c1a4b',
                             padding: 12,
                             cornerRadius: 10,
                             displayColors: false,
@@ -100,7 +142,7 @@ function renderCharts() {
                     labels: cfg.labels,
                     datasets: [{
                         data: cfg.data,
-                        backgroundColor: ['#f59e0b', '#0ea5e9', '#6522f2', '#10b981', '#f43f5e'],
+                        backgroundColor: ['#f59e0b', '#0ea5e9', '#2552eb', '#10b981', '#f43f5e'],
                         borderWidth: 0,
                         hoverOffset: 8,
                     }],
@@ -109,11 +151,51 @@ function renderCharts() {
                     cutout: '72%',
                     maintainAspectRatio: false,
                     plugins: {
-                        tooltip: { backgroundColor: '#0f172a', padding: 10, cornerRadius: 10 },
+                        tooltip: { backgroundColor: '#0c1a4b', padding: 10, cornerRadius: 10 },
                     },
                 },
             });
         }
+    });
+}
+
+// Elemen .reveal muncul saat masuk layar
+function initReveal() {
+    const items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+        return;
+    }
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach((el) => io.observe(el));
+}
+
+// Angka berjalan: <span data-count="120">
+function initCounters() {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('[data-count]').forEach((el) => {
+        const target = Number(el.dataset.count) || 0;
+        if (reduce || target === 0) {
+            el.textContent = target.toLocaleString('id-ID');
+            return;
+        }
+        const start = performance.now();
+        const durasi = 1400;
+        const step = (now) => {
+            const t = Math.min((now - start) / durasi, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = Math.round(target * eased).toLocaleString('id-ID');
+            if (t < 1) requestAnimationFrame(step);
+        };
+        el.textContent = '0';
+        requestAnimationFrame(step);
     });
 }
 
@@ -123,4 +205,6 @@ Alpine.start();
 document.addEventListener('DOMContentLoaded', () => {
     renderQr();
     renderCharts();
+    initReveal();
+    initCounters();
 });

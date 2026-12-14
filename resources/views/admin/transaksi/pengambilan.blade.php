@@ -4,7 +4,7 @@
 
         <div class="relative overflow-hidden rounded-[2rem] bg-slate-950 p-8 text-white shadow-2xl shadow-slate-900/30 sm:p-12">
             <div class="animate-blob absolute -top-24 -left-24 size-72 rounded-full bg-brand-600/40 blur-3xl"></div>
-            <div class="animate-blob absolute -right-24 -bottom-24 size-72 rounded-full bg-pink-500/20 blur-3xl [animation-delay:-7s]"></div>
+            <div class="animate-blob absolute -right-24 -bottom-24 size-72 rounded-full bg-amber-500/20 blur-3xl [animation-delay:-7s]"></div>
 
             <div class="relative">
                 <div class="relative mx-auto mb-10 size-48">

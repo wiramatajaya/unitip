@@ -1,8 +1,10 @@
-@props(['light' => false])
-<a href="{{ route('landing') }}" {{ $attributes->class('group inline-flex items-center gap-2.5') }}>
-    <span class="relative grid size-9 place-items-center rounded-xl bg-brand-gradient text-white shadow-lg shadow-brand-600/30 transition group-hover:rotate-6">
-        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
-        <span class="absolute -top-1 -right-1 size-3 rounded-full border-2 border-white bg-amber-400"></span>
+@props(['light' => false, 'tagline' => true])
+<a href="{{ route('landing') }}" {{ $attributes->class('group inline-flex items-center gap-3') }}>
+    <x-logo-mark class="size-10 shrink-0 drop-shadow-[0_6px_12px_rgb(12_26_75/0.35)] transition duration-300 group-hover:-rotate-6" />
+    <span class="leading-none">
+        <span @class(['block font-display text-[1.45rem] font-bold tracking-tight', 'text-white' => $light, 'text-brand-950' => ! $light])>Uni<span @class(['text-sun' => $light, 'text-brand-600' => ! $light])>Tip</span></span>
+        @if ($tagline)
+            <span @class(['mt-1 block text-[9px] font-bold tracking-[0.24em] uppercase', 'text-white/45' => $light, 'text-slate-400' => ! $light])>Penitipan Mahasiswa</span>
+        @endif
     </span>
-    <span @class(['text-xl font-extrabold tracking-tight', 'text-white' => $light, 'text-slate-900' => ! $light])>Uni<span @class(['text-brand-300' => $light, 'text-brand-600' => ! $light])>Tip</span></span>
 </a>
