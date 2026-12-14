@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -29,5 +30,30 @@ class User extends Authenticatable
         return [
             'password' => 'hashed',
         ];
+    }
+
+    public function barang(): HasMany
+    {
+        return $this->hasMany(Barang::class, 'user_id', 'id_user');
+    }
+
+    public function transaksi(): HasMany
+    {
+        return $this->hasMany(Transaksi::class, 'user_id', 'id_user');
+    }
+
+    public function transaksiDiproses(): HasMany
+    {
+        return $this->hasMany(Transaksi::class, 'petugas_id', 'id_user');
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isTerverifikasi(): bool
+    {
+        return $this->status_verifikasi === 'disetujui';
     }
 }
