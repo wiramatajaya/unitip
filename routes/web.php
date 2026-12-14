@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\PembayaranController as AdminPembayaranController;
+use App\Http\Controllers\Admin\TarifController;
+use App\Http\Controllers\Admin\TransaksiController as AdminTransaksiController;
+use App\Http\Controllers\Admin\VerifikasiController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\BuktiBayarController;
@@ -46,4 +50,23 @@ Route::middleware(['auth', 'role:pelanggan'])->group(function () {
         Route::get('/transaksi/baru', [TransaksiController::class, 'create'])->name('transaksi.create');
         Route::post('/transaksi', [TransaksiController::class, 'store'])->name('transaksi.store');
     });
+});
+
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/verifikasi', [VerifikasiController::class, 'index'])->name('verifikasi.index');
+    Route::patch('/verifikasi/{user}', [VerifikasiController::class, 'update'])->name('verifikasi.update');
+    Route::get('/verifikasi/{user}/foto', [VerifikasiController::class, 'foto'])->name('verifikasi.foto');
+
+    Route::get('/pembayaran', [AdminPembayaranController::class, 'index'])->name('pembayaran.index');
+    Route::post('/pembayaran/{pembayaran}/konfirmasi', [AdminPembayaranController::class, 'konfirmasi'])->name('pembayaran.konfirmasi');
+    Route::post('/pembayaran/{pembayaran}/tolak', [AdminPembayaranController::class, 'tolak'])->name('pembayaran.tolak');
+
+    Route::get('/pengambilan', [AdminTransaksiController::class, 'pengambilan'])->name('pengambilan');
+    Route::post('/pengambilan', [AdminTransaksiController::class, 'prosesPengambilan'])->name('pengambilan.proses');
+
+    Route::get('/transaksi', [AdminTransaksiController::class, 'index'])->name('transaksi.index');
+    Route::get('/transaksi/{transaksi}', [AdminTransaksiController::class, 'show'])->name('transaksi.show');
+    Route::post('/transaksi/{transaksi}/terima', [AdminTransaksiController::class, 'terima'])->name('transaksi.terima');
+
+    Route::resource('tarif', TarifController::class)->except('show')->parameters(['tarif' => 'tarif']);
 });
