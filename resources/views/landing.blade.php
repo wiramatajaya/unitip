@@ -78,7 +78,7 @@
                         [$statistik['selesai'], 'Titipan selesai'],
                     ] as [$angka, $label])
                         <div>
-                            <p class="font-display text-4xl font-bold"><span data-count="{{ $angka }}">{{ $angka }}</span><span class="text-sun">+</span></p>
+                            <p class="font-display text-4xl font-bold"><span data-count="{{ $angka }}">{{ $angka }}</span>@if ($angka > 0)<span class="text-sun">+</span>@endif</p>
                             <p class="mt-1 text-sm text-white/55">{{ $label }}</p>
                         </div>
                     @endforeach
@@ -90,14 +90,14 @@
                 <div class="animate-float relative rounded-[2rem] border border-white/15 bg-white/10 p-6 shadow-2xl shadow-black/40 backdrop-blur-2xl">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="text-[11px] font-bold tracking-widest text-white/50 uppercase">Titipan #1024</p>
+                            <p class="text-[11px] font-bold tracking-widest text-white/50 uppercase">Contoh titipan</p>
                             <p class="mt-1 font-display text-xl font-semibold">Koper & kardus buku</p>
                         </div>
                         <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2.5 py-1 text-[11px] font-bold text-emerald-300"><span class="size-1.5 rounded-full bg-emerald-300"></span>Disimpan</span>
                     </div>
                     <div class="mt-6 flex items-center gap-5">
                         <div class="rounded-2xl bg-white p-2.5 shadow-lg">
-                            <canvas data-qr="UTP-DEMO2024XYZ" data-size="118"></canvas>
+                            <canvas data-qr="{{ route('register') }}" data-size="118"></canvas>
                         </div>
                         <div class="space-y-2.5 text-sm text-white/80">
                             <p class="flex items-center gap-2"><x-icon name="calendar" class="size-4 text-sun" /> Ambil 12 Jan</p>
@@ -109,7 +109,7 @@
                         <div class="flex justify-between text-xs text-white/60"><span>Sisa waktu titip</span><span class="font-bold text-white">9 hari</span></div>
                         <div class="mt-2 h-2 overflow-hidden rounded-full bg-white/10"><div class="h-full w-3/4 rounded-full bg-gradient-to-r from-sun to-amber-200"></div></div>
                     </div>
-                    <p class="mt-5 rounded-xl bg-white/5 px-3 py-2 text-center font-mono text-xs font-bold tracking-[0.2em] text-sun">UTP-DEMO2024XYZ</p>
+                    <p class="mt-5 flex items-center justify-center gap-2 rounded-xl bg-white/5 px-3 py-2 text-center text-xs text-white/70"><x-icon name="scan" class="size-4 text-sun" /> Scan QR ini dengan HP untuk langsung daftar</p>
                 </div>
 
                 <div class="absolute -bottom-20 -left-12 flex items-center gap-3 rounded-2xl bg-white p-4 text-slate-800 shadow-2xl">

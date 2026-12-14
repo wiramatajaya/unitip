@@ -8,12 +8,12 @@
         <div class="absolute inset-0 bg-gradient-to-r from-brand-950 via-brand-950/85 to-brand-950/30"></div>
         <div class="relative flex flex-wrap items-end justify-between gap-6">
             <div>
-                <p class="eyebrow text-sun!"><span class="animate-pulse-dot size-2 rounded-full bg-sun"></span> Panel admin gudang</p>
+                <p class="eyebrow text-white/70!"><span class="size-2 rounded-full bg-emerald-400"></span> Panel admin gudang</p>
                 <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Halo, {{ \Illuminate\Support\Str::before(auth()->user()->nama, ' ') }}</h1>
-                <p class="mt-3 max-w-lg text-white/70">Ringkasan operasional gudang UniTip hari ini. Ada <span class="font-bold text-sun">{{ $pembayaranPending + $menungguVerifikasi }}</span> hal yang menunggu tindakanmu.</p>
+                <p class="mt-3 max-w-lg text-white/70">Ringkasan operasional gudang UniTip hari ini. @if ($pembayaranPending + $menungguVerifikasi > 0)Ada <span class="font-bold text-white">{{ $pembayaranPending + $menungguVerifikasi }}</span> hal yang menunggu tindakanmu.@else Semua beres, tidak ada yang menunggu tindakanmu.@endif</p>
             </div>
             <div class="flex flex-wrap gap-3">
-                <a href="{{ route('admin.pengambilan') }}" class="btn-sun px-5 py-3"><x-icon name="scan" class="size-4" /> Proses pengambilan</a>
+                <a href="{{ route('admin.pengambilan') }}" class="btn-light px-5 py-3"><x-icon name="scan" class="size-4" /> Proses pengambilan</a>
                 <a href="{{ route('admin.transaksi.index') }}" class="btn-ghost-light px-5 py-3 backdrop-blur"><x-icon name="receipt" class="size-4" /> Semua transaksi</a>
             </div>
         </div>
@@ -23,7 +23,7 @@
         <x-stat label="Pembayaran perlu dicek" :value="$pembayaranPending" icon="wallet" warna="amber" :href="route('admin.pembayaran.index')" catatan="Konfirmasi agar titipan diproses" />
         <x-stat label="Menunggu verifikasi" :value="$menungguVerifikasi" icon="shield-check" warna="rose" :href="route('admin.verifikasi.index')" catatan="Pelanggan baru mengunggah identitas" />
         <x-stat label="Menunggu barang" :value="$menungguBarang" icon="truck" warna="sky" :href="route('admin.transaksi.index', ['status' => 'MENUNGGU_BARANG'])" catatan="Sudah lunas, barang belum masuk" />
-        <x-stat label="Barang di gudang" :value="$disimpan" icon="warehouse" :href="route('admin.transaksi.index', ['status' => 'DISIMPAN'])" catatan="Titipan berstatus disimpan" />
+        <x-stat label="Barang di gudang" :value="$barangDiGudang" icon="warehouse" :href="route('admin.barang.index')" :catatan="$disimpan.' titipan sedang disimpan'" />
     </div>
 
     <div class="mb-6 grid gap-6 xl:grid-cols-3">
@@ -39,32 +39,46 @@
                             </span>
                         @endif
                     </div>
-                    <p class="text-xs text-slate-500">Pembayaran lunas · grafik 14 hari terakhir</p>
+                    <p class="text-xs text-slate-500">Pembayaran lunas · {{ $rentang }} hari terakhir: <span class="font-semibold text-slate-700"><x-rupiah :value="$pendapatanRentang" /></span></p>
                 </div>
-                <span class="chip-idle"><x-icon name="calendar" class="size-3.5" /> 14 hari</span>
+                <div class="flex gap-1 rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+                    @foreach ([7, 14, 30] as $r)
+                        <a href="{{ route('dashboard', ['rentang' => $r]) }}" @class(['rounded-lg px-3 py-1.5 transition', 'bg-white text-slate-900 shadow-sm' => $rentang === $r, 'text-slate-500 hover:text-slate-800' => $rentang !== $r])>{{ $r }} hari</a>
+                    @endforeach
+                </div>
             </div>
             <div class="mt-6 h-72">
-                <canvas data-chart='@json(['type' => 'bar', 'labels' => $grafikPendapatan['label'], 'data' => $grafikPendapatan['data']])'></canvas>
+                @if ($pendapatanRentang > 0)
+                    <canvas data-chart='@json(['type' => 'bar', 'labels' => $grafikPendapatan['label'], 'data' => $grafikPendapatan['data']])'></canvas>
+                @else
+                    <x-empty icon="chart" judul="Belum ada pendapatan" teks="Grafik muncul setelah ada pembayaran yang dikonfirmasi dalam {{ $rentang }} hari terakhir." class="h-full" />
+                @endif
             </div>
         </div>
 
         <div class="card">
             <p class="text-sm font-semibold text-slate-500">Status transaksi</p>
-            <p class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">{{ $grafikStatus->sum() }} <span class="text-base font-semibold text-slate-400">total</span></p>
+            <p class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">{{ $grafikStatus->sum('jumlah') }} <span class="text-base font-semibold text-slate-400">total</span></p>
             <div class="relative mx-auto mt-4 h-48 w-48">
-                <canvas data-chart='@json(['type' => 'doughnut', 'labels' => $grafikStatus->keys(), 'data' => $grafikStatus->values()])'></canvas>
-                <div class="pointer-events-none absolute inset-0 grid place-items-center text-center">
+                @if ($grafikStatus->sum('jumlah') > 0)
+                    <canvas data-chart='@json(['type' => 'doughnut', 'labels' => $grafikStatus->pluck('label')->values(), 'data' => $grafikStatus->pluck('jumlah')->values()])'></canvas>
+                @else
+                    <div class="absolute inset-0 rounded-full border-[18px] border-slate-100"></div>
+                @endif
+                <a href="{{ route('admin.verifikasi.index') }}" class="absolute inset-0 m-auto grid size-28 place-items-center rounded-full text-center transition hover:bg-slate-50" title="Lihat semua pelanggan">
                     <div>
                         <p class="text-2xl font-extrabold text-slate-900">{{ $totalPelanggan }}</p>
                         <p class="text-xs text-slate-500">pelanggan</p>
                     </div>
-                </div>
+                </a>
             </div>
             <ul class="mt-6 space-y-2.5 text-sm">
-                @foreach ($grafikStatus as $label => $jumlah)
-                    <li class="flex items-center justify-between">
-                        <span class="flex items-center gap-2 text-slate-600"><span class="size-2.5 rounded-full" style="background: {{ ['#f59e0b', '#0ea5e9', '#2552eb', '#10b981', '#f43f5e'][$loop->index] }}"></span>{{ $label }}</span>
-                        <span class="font-bold text-slate-900">{{ $jumlah }}</span>
+                @foreach ($grafikStatus as $kode => $s)
+                    <li>
+                        <a href="{{ route('admin.transaksi.index', ['status' => $kode]) }}" class="-mx-2 flex items-center justify-between rounded-lg px-2 py-1 transition hover:bg-slate-50">
+                            <span class="flex items-center gap-2 text-slate-600"><span class="size-2.5 rounded-full" style="background: {{ ['#f59e0b', '#0ea5e9', '#2552eb', '#10b981', '#f43f5e'][$loop->index] }}"></span>{{ $s['label'] }}</span>
+                            <span class="flex items-center gap-1 font-bold text-slate-900">{{ $s['jumlah'] }} <x-icon name="chevron-right" class="size-3.5 text-slate-300" /></span>
+                        </a>
                     </li>
                 @endforeach
             </ul>
@@ -120,9 +134,9 @@
 
             <div class="card">
                 <h2 class="mb-4 text-lg font-extrabold text-slate-900">Aktivitas terbaru</h2>
-                <ol class="space-y-4">
-                    @foreach ($aktivitas as $t)
-                        <li class="flex gap-3">
+                <ol class="space-y-1">
+                    @forelse ($aktivitas as $t)
+                        <li><a href="{{ route('admin.transaksi.show', $t) }}" class="-mx-2 flex gap-3 rounded-xl px-2 py-2 transition hover:bg-slate-50">
                             <span class="mt-1.5 size-2 shrink-0 rounded-full bg-brand-500 ring-4 ring-brand-100"></span>
                             <div class="min-w-0 text-sm">
                                 <p class="text-slate-700"><span class="font-bold text-slate-900">{{ $t->pelanggan->nama }}</span> · #{{ $t->id_transaksi }}</p>
@@ -131,8 +145,10 @@
                                     <span class="text-xs text-slate-400">{{ $t->updated_at->diffForHumans() }}</span>
                                 </div>
                             </div>
-                        </li>
-                    @endforeach
+                        </a></li>
+                    @empty
+                        <li class="text-sm text-slate-500">Belum ada aktivitas.</li>
+                    @endforelse
                 </ol>
             </div>
         </div>

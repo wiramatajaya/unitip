@@ -3,8 +3,14 @@
         <a href="{{ route('transaksi.create') }}" class="btn-primary"><x-icon name="plus" class="size-4" /> Ajukan titipan</a>
     </x-page-header>
 
+    <div class="mb-6 flex flex-wrap gap-2">
+        @foreach ([null => 'Semua', 'aktif' => 'Aktif', 'selesai' => 'Selesai', 'dibatalkan' => 'Dibatalkan'] as $kunci => $label)
+            <a href="{{ route('transaksi.index', array_filter(['status' => $kunci])) }}" class="{{ $filter === ($kunci ?: null) ? 'chip-active' : 'chip-idle' }}">{{ $label }}</a>
+        @endforeach
+    </div>
+
     @if ($transaksi->isEmpty())
-        <x-empty icon="receipt" judul="Belum ada titipan" teks="Titipan yang kamu ajukan akan tampil di sini.">
+        <x-empty icon="receipt" judul="Belum ada titipan" :teks="$filter ? 'Tidak ada titipan dengan status ini.' : 'Titipan yang kamu ajukan akan tampil di sini.'">
             <a href="{{ route('transaksi.create') }}" class="btn-primary"><x-icon name="plus" class="size-4" /> Ajukan titipan</a>
         </x-empty>
     @else

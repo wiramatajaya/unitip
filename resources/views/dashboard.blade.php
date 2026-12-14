@@ -7,7 +7,7 @@
         <div class="absolute inset-0 bg-gradient-to-r from-brand-950 via-brand-950/85 to-brand-950/20"></div>
         <div class="relative flex flex-wrap items-center justify-between gap-6">
             <div>
-                <p class="eyebrow text-sun!">
+                <p class="eyebrow text-white/70!">
                     {{ now()->hour < 11 ? 'Selamat pagi' : (now()->hour < 15 ? 'Selamat siang' : (now()->hour < 18 ? 'Selamat sore' : 'Selamat malam')) }} 👋
                 </p>
                 <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">{{ $user->nama }}</h1>
@@ -20,28 +20,28 @@
                 </p>
             </div>
             <div class="flex gap-3">
-                <a href="{{ route('transaksi.create') }}" class="btn-sun px-5 py-3"><x-icon name="plus" class="size-4" /> Titip barang</a>
+                <a href="{{ route('transaksi.create') }}" class="btn-light px-5 py-3"><x-icon name="plus" class="size-4" /> Titip barang</a>
                 <a href="{{ route('barang.create') }}" class="btn-ghost-light px-5 py-3 backdrop-blur"><x-icon name="box" class="size-4" /> Tambah barang</a>
             </div>
         </div>
     </div>
 
     @unless ($user->isTerverifikasi())
-        <div class="mb-8 flex flex-wrap items-center gap-4 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 p-5">
-            <span class="grid size-12 place-items-center rounded-xl bg-amber-400 text-white shadow-lg shadow-amber-500/30"><x-icon name="id-card" /></span>
+        <div class="mb-8 flex flex-wrap items-center gap-4 rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+            <span class="grid size-12 place-items-center rounded-xl bg-brand-600 text-white shadow-lg shadow-brand-600/30"><x-icon name="id-card" /></span>
             <div class="min-w-0 flex-1">
-                <p class="font-bold text-amber-900">Verifikasi akunmu dulu</p>
-                <p class="text-sm text-amber-800">Status: <x-status-badge :status="$user->status_verifikasi" class="ml-1" />. Titipan hanya bisa diajukan setelah identitas diverifikasi admin.</p>
+                <p class="font-bold text-slate-900">Verifikasi akunmu dulu</p>
+                <p class="text-sm text-slate-600">Status: <x-status-badge :status="$user->status_verifikasi" class="ml-1" />. Titipan hanya bisa diajukan setelah identitas diverifikasi admin.</p>
             </div>
-            <a href="{{ route('profil.edit') }}" class="btn-primary bg-amber-500 shadow-amber-500/40 hover:bg-amber-600">Verifikasi sekarang</a>
+            <a href="{{ route('profil.edit') }}" class="btn-primary">Verifikasi sekarang</a>
         </div>
     @endunless
 
     <div class="mb-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        <x-stat label="Titipan aktif" :value="$transaksiAktif->count()" icon="receipt" :href="route('transaksi.index')" />
+        <x-stat label="Titipan aktif" :value="$transaksiAktif->count()" icon="receipt" :href="route('transaksi.index', ['status' => 'aktif'])" />
         <x-stat label="Barang terdaftar" :value="$jumlahBarang" icon="box" warna="sky" :href="route('barang.index')" />
-        <x-stat label="Titipan selesai" :value="$jumlahSelesai" icon="check-circle" warna="emerald" />
-        <x-stat label="Total pembayaran" value="Rp {{ number_format($totalPengeluaran, 0, ',', '.') }}" icon="wallet" warna="amber" />
+        <x-stat label="Titipan selesai" :value="$jumlahSelesai" icon="check-circle" warna="emerald" :href="route('transaksi.index', ['status' => 'selesai'])" />
+        <x-stat label="Total pembayaran" value="Rp {{ number_format($totalPengeluaran, 0, ',', '.') }}" icon="wallet" warna="amber" :href="route('transaksi.index')" catatan="Rincian ada di tiap titipan" />
     </div>
 
     <div class="mb-4 flex items-center justify-between">

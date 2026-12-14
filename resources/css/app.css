@@ -175,6 +175,9 @@
     .btn-sun {
         @apply inline-flex items-center justify-center gap-2 rounded-xl bg-sun px-4 py-2.5 text-sm font-bold text-brand-950 shadow-[0_8px_20px_-8px_rgb(245_158_11/0.7)] transition hover:bg-sun-600 focus:ring-4 focus:ring-amber-200 focus:outline-none active:scale-[0.98];
     }
+    .btn-light {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-brand-800 shadow-lg shadow-black/10 transition hover:bg-brand-50 focus:ring-4 focus:ring-white/30 focus:outline-none active:scale-[0.98];
+    }
     .btn-ghost-light {
         @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10 focus:ring-4 focus:ring-white/20 focus:outline-none;
     }
