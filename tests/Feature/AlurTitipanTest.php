@@ -143,6 +143,22 @@ class AlurTitipanTest extends TestCase
         $this->assertSame(StatusTransaksi::Selesai, $transaksi->fresh()->status);
     }
 
+    public function test_kode_qr_huruf_kecil_dan_spasi_tetap_dikenali(): void
+    {
+        $transaksi = $this->ajukan();
+        $pembayaran = $this->bayar($transaksi);
+        $this->actingAs($this->admin)->post(route('admin.pembayaran.konfirmasi', $pembayaran));
+        $detail = $transaksi->detail()->first();
+        $this->actingAs($this->admin)->post(route('admin.transaksi.terima', $transaksi), [
+            'foto_kondisi' => [$detail->id_detail => UploadedFile::fake()->image('kondisi.jpg')],
+        ]);
+
+        $kode = '  '.strtolower($transaksi->fresh()->kode_qr).' ';
+        $this->actingAs($this->admin)->post(route('admin.pengambilan.proses'), ['kode_qr' => $kode])
+            ->assertSessionHasNoErrors();
+        $this->assertSame(StatusTransaksi::Selesai, $transaksi->fresh()->status);
+    }
+
     public function test_terlambat_harus_bayar_denda_sebelum_ambil(): void
     {
         $transaksi = $this->ajukan();

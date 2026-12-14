@@ -227,7 +227,7 @@ class TransaksiService
      */
     public function prosesPengambilan(string $kodeQr, User $admin): Transaksi
     {
-        $transaksi = Transaksi::where('kode_qr', trim($kodeQr))->first();
+        $transaksi = Transaksi::where('kode_qr', strtoupper(trim($kodeQr)))->first();
 
         if (! $transaksi || $transaksi->status !== StatusTransaksi::Disimpan) {
             throw ValidationException::withMessages(['kode_qr' => 'Kode QR tidak ditemukan atau barang tidak sedang disimpan.']);

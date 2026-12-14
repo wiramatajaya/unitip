@@ -70,6 +70,9 @@ class TransaksiController extends Controller
 
     public function prosesPengambilan(Request $request): RedirectResponse
     {
+        // Kode QR selalu huruf besar; terima juga ketikan huruf kecil atau berspasi.
+        $request->merge(['kode_qr' => strtoupper(preg_replace('/\s+/', '', (string) $request->input('kode_qr')))]);
+
         $data = $request->validate([
             'kode_qr' => ['required', 'string', 'max:50', Rule::exists('transaksi', 'kode_qr')],
         ], ['kode_qr.exists' => 'Kode QR tidak ditemukan.']);
