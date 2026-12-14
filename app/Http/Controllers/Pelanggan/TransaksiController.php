@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Pelanggan;
 
+use App\Enums\StatusTransaksi;
 use App\Http\Controllers\Controller;
 use App\Models\Tarif;
 use App\Models\Transaksi;
@@ -17,8 +18,17 @@ class TransaksiController extends Controller
 
     public function index(Request $request): View
     {
+        $filter = in_array($request->query('status'), ['aktif', 'selesai', 'dibatalkan'], true) ? $request->query('status') : null;
+
         return view('transaksi.index', [
-            'transaksi' => $request->user()->transaksi()->with('detail.barang')->latest()->paginate(10),
+            'transaksi' => $request->user()->transaksi()->with('detail.barang')
+                ->when($filter === 'aktif', fn ($q) => $q->aktif())
+                ->when($filter === 'selesai', fn ($q) => $q->where('status', StatusTransaksi::Selesai))
+                ->when($filter === 'dibatalkan', fn ($q) => $q->where('status', StatusTransaksi::Dibatalkan))
+                ->latest()
+                ->paginate(10)
+                ->withQueryString(),
+            'filter' => $filter,
         ]);
     }
 

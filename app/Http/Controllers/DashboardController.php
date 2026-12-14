@@ -17,12 +17,13 @@ class DashboardController extends Controller
     {
         $user = $request->user();
 
-        return $user->isAdmin() ? $this->admin() : $this->pelanggan($user);
+        return $user->isAdmin() ? $this->admin($request) : $this->pelanggan($user);
     }
 
-    private function admin(): View
+    private function admin(Request $request): View
     {
-        $hari = collect(range(13, 0))->map(fn (int $i) => now()->subDays($i)->startOfDay());
+        $rentang = in_array((int) $request->query('rentang'), [7, 14, 30], true) ? (int) $request->query('rentang') : 14;
+        $hari = collect(range($rentang - 1, 0))->map(fn (int $i) => now()->subDays($i)->startOfDay());
 
         $pendapatanHarian = Pembayaran::lunas()
             ->where('waktu_bayar', '>=', $hari->first())
@@ -48,12 +49,15 @@ class DashboardController extends Controller
             'pendapatanBulanIni' => (float) $bulanIni,
             'pendapatanBulanLalu' => (float) $bulanLalu,
             'totalPelanggan' => User::where('role', 'pelanggan')->count(),
+            'rentang' => $rentang,
+            'pendapatanRentang' => (float) $pendapatanHarian->sum(),
+            'barangDiGudang' => \App\Models\Barang::statusTitipan([StatusTransaksi::Disimpan])->count(),
             'grafikPendapatan' => [
                 'label' => $hari->map(fn (Carbon $d) => $d->translatedFormat('d M'))->values(),
                 'data' => $hari->map(fn (Carbon $d) => $pendapatanHarian[$d->toDateString()] ?? 0)->values(),
             ],
             'grafikStatus' => collect(StatusTransaksi::cases())->mapWithKeys(fn (StatusTransaksi $s) => [
-                $s->label() => (int) ($statusTransaksi[$s->value] ?? 0),
+                $s->value => ['label' => $s->label(), 'jumlah' => (int) ($statusTransaksi[$s->value] ?? 0)],
             ]),
             'pembayaranTerbaru' => Pembayaran::with('transaksi.pelanggan')
                 ->where('status', StatusPembayaran::Pending)

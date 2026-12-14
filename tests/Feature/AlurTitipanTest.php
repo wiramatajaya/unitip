@@ -277,4 +277,19 @@ class AlurTitipanTest extends TestCase
         }
         $this->actingAs($this->admin)->get(route('admin.transaksi.show', $transaksi))->assertOk();
     }
+
+    public function test_filter_dashboard_dan_daftar_titipan(): void
+    {
+        $transaksi = $this->ajukan();
+
+        $this->actingAs($this->admin)->get(route('dashboard', ['rentang' => 7]))
+            ->assertOk()->assertViewHas('rentang', 7);
+        $this->actingAs($this->admin)->get(route('dashboard', ['rentang' => 999]))
+            ->assertOk()->assertViewHas('rentang', 14);
+
+        $this->actingAs($this->pelanggan)->get(route('transaksi.index', ['status' => 'aktif']))
+            ->assertOk()->assertSee('#'.$transaksi->id_transaksi);
+        $this->actingAs($this->pelanggan)->get(route('transaksi.index', ['status' => 'selesai']))
+            ->assertOk()->assertDontSee('#'.$transaksi->id_transaksi);
+    }
 }
