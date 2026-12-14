@@ -57,7 +57,7 @@
                                 @endif
                             </div>
                             <div class="min-w-0 flex-1">
-                                <p class="font-bold text-slate-900">{{ $d->barang->nama_barang }}</p>
+                                <a href="{{ route('admin.barang.show', $d->barang) }}" class="font-bold text-slate-900 hover:text-brand-600 hover:underline">{{ $d->barang->nama_barang }}</a>
                                 <p class="text-xs text-slate-500">{{ ucfirst($d->barang->ukuran) }} · {{ $d->barang->berat }} kg · tarif {{ $d->tarif->ukuran }}</p>
                                 @if ($d->barang->deskripsi)
                                     <p class="mt-1 text-xs text-slate-500 italic">“{{ $d->barang->deskripsi }}”</p>

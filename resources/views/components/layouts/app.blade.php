@@ -14,6 +14,7 @@
                 ],
                 'Operasional' => [
                     ['admin.pengambilan', 'Pengambilan', 'scan', 'admin.pengambilan*'],
+                    ['admin.barang.index', 'Barang Titipan', 'warehouse', 'admin.barang.*'],
                     ['admin.transaksi.index', 'Transaksi', 'receipt', 'admin.transaksi.*'],
                     ['admin.pembayaran.index', 'Pembayaran', 'wallet', 'admin.pembayaran.*'],
                     ['admin.verifikasi.index', 'Verifikasi', 'shield-check', 'admin.verifikasi.*'],
