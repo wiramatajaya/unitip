@@ -199,6 +199,74 @@ function initCounters() {
     });
 }
 
+// Scanner QR lewat kamera (halaman pengambilan). Library dimuat hanya saat dipakai.
+Alpine.data('qrScanner', () => ({
+    aktif: false,
+    memuat: false,
+    galat: null,
+    scanner: null,
+
+    async mulai() {
+        this.galat = null;
+        if (!window.isSecureContext || !navigator.mediaDevices) {
+            this.galat = 'Kamera hanya bisa dipakai lewat HTTPS atau localhost.';
+            return;
+        }
+        this.memuat = true;
+        this.aktif = true;
+        try {
+            const { Html5Qrcode } = await import('html5-qrcode');
+            await this.$nextTick();
+            this.scanner = new Html5Qrcode('qr-reader', { verbose: false });
+            await this.scanner.start(
+                { facingMode: 'environment' },
+                {
+                    fps: 10,
+                    qrbox: (w, h) => {
+                        const sisi = Math.floor(Math.min(w, h) * 0.7);
+                        return { width: sisi, height: sisi };
+                    },
+                },
+                (teks) => this.terbaca(teks),
+                () => {},
+            );
+        } catch (e) {
+            this.aktif = false;
+            const nama = e?.name || String(e);
+            this.galat = /NotAllowed|Permission/i.test(nama)
+                ? 'Izin kamera ditolak. Izinkan akses kamera di pengaturan browser.'
+                : /NotFound|Overconstrained/i.test(nama)
+                    ? 'Kamera tidak ditemukan di perangkat ini.'
+                    : 'Kamera tidak bisa dibuka. Pastikan tidak sedang dipakai aplikasi lain.';
+        } finally {
+            this.memuat = false;
+        }
+    },
+
+    async berhenti() {
+        try {
+            if (this.scanner?.isScanning) await this.scanner.stop();
+            this.scanner?.clear();
+        } catch (e) {
+            // kamera sudah berhenti
+        }
+        this.scanner = null;
+        this.aktif = false;
+    },
+
+    async terbaca(teks) {
+        if (!this.aktif) return;
+        await this.berhenti();
+        this.$refs.kode.value = teks.trim().toUpperCase();
+        if (navigator.vibrate) navigator.vibrate(80);
+        this.$refs.form.requestSubmit();
+    },
+
+    destroy() {
+        this.berhenti();
+    },
+}));
+
 window.Alpine = Alpine;
 Alpine.start();
 

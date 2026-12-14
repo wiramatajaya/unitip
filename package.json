@@ -19,6 +19,7 @@
     "dependencies": {
         "alpinejs": "^3.17.6",
         "chart.js": "^4.6.3",
+        "html5-qrcode": "^2.3.9",
         "qrcode": "^1.5.4"
     }
 }
