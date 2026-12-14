@@ -22,15 +22,6 @@ class DatabaseSeeder extends Seeder
             'nama' => 'Admin',
         ]);
 
-        User::factory()->create([
-            'username' => 'pelanggan',
-            'nama' => 'Test Pelanggan',
-        ]);
-
         $this->call(TarifSeeder::class);
-
-        if (app()->environment('local')) {
-            $this->call(DemoSeeder::class);
-        }
     }
 }
