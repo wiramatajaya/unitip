@@ -62,7 +62,7 @@
                                 </span>
                                 <span class="min-w-0 flex-1">
                                     <span class="block truncate font-bold text-slate-900" x-text="b.nama"></span>
-                                    <span class="text-xs text-slate-500 capitalize" x-text="b.ukuran + ' · ' + b.berat + ' kg'"></span>
+                                    <span class="text-xs text-slate-500" x-text="b.ukuran.charAt(0).toUpperCase() + b.ukuran.slice(1) + ' · ' + b.berat + ' kg'"></span>
                                     <span class="block text-xs font-semibold" :class="tarifUntuk(b) ? 'text-brand-600' : 'text-rose-600'"
                                           x-text="tarifUntuk(b) ? rupiah(tarifUntuk(b).harga) + '/hari' : 'Melebihi batas tarif'"></span>
                                 </span>

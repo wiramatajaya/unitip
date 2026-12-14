@@ -59,7 +59,7 @@
         </div>
     </div>
 
-    <div class="grid gap-6 xl:grid-cols-3">
+    <div class="grid items-start gap-6 xl:grid-cols-3">
         <div class="card p-0 xl:col-span-2">
             <div class="flex items-center justify-between px-6 pt-6 pb-4">
                 <h2 class="text-lg font-extrabold text-slate-900">Pembayaran menunggu konfirmasi</h2>

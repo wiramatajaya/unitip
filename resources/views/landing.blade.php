@@ -108,7 +108,7 @@
                     </div>
                 </div>
 
-                <div class="animate-float absolute -top-6 -left-6 hidden rounded-2xl border border-slate-100 bg-white p-4 shadow-xl sm:block">
+                <div class="animate-float absolute -top-14 -left-10 hidden rounded-2xl border border-slate-100 bg-white p-4 shadow-xl sm:block">
                     <div class="flex items-center gap-3">
                         <span class="grid size-10 place-items-center rounded-xl bg-emerald-100 text-emerald-600"><x-icon name="check-circle" /></span>
                         <div>
@@ -117,7 +117,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="animate-float absolute -right-4 -bottom-8 hidden rounded-2xl border border-slate-100 bg-white p-4 shadow-xl [animation-delay:-3s] sm:block">
+                <div class="animate-float absolute -right-6 -bottom-16 hidden rounded-2xl border border-slate-100 bg-white p-4 shadow-xl [animation-delay:-3s] sm:block">
                     <div class="flex items-center gap-3">
                         <span class="grid size-10 place-items-center rounded-xl bg-brand-100 text-brand-600"><x-icon name="camera" /></span>
                         <div>

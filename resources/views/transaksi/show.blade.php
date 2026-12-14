@@ -62,7 +62,7 @@
                             @endif
                             <div class="min-w-0 flex-1">
                                 <p class="font-bold text-slate-900">{{ $d->barang->nama_barang }}</p>
-                                <p class="text-xs text-slate-500 capitalize">{{ $d->tarif->ukuran }} · {{ $d->barang->berat }} kg · <x-rupiah :value="$d->tarif->harga_per_hari" />/hari</p>
+                                <p class="text-xs text-slate-500">{{ ucfirst($d->tarif->ukuran) }} · {{ $d->barang->berat }} kg · <x-rupiah :value="$d->tarif->harga_per_hari" />/hari</p>
                             </div>
                             <p class="font-bold text-slate-900"><x-rupiah :value="$d->harga" /></p>
                         </div>

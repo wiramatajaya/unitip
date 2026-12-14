@@ -58,7 +58,7 @@
                             </div>
                             <div class="min-w-0 flex-1">
                                 <p class="font-bold text-slate-900">{{ $d->barang->nama_barang }}</p>
-                                <p class="text-xs text-slate-500 capitalize">{{ $d->barang->ukuran }} · {{ $d->barang->berat }} kg · tarif {{ $d->tarif->ukuran }}</p>
+                                <p class="text-xs text-slate-500">{{ ucfirst($d->barang->ukuran) }} · {{ $d->barang->berat }} kg · tarif {{ $d->tarif->ukuran }}</p>
                                 @if ($d->barang->deskripsi)
                                     <p class="mt-1 text-xs text-slate-500 italic">“{{ $d->barang->deskripsi }}”</p>
                                 @endif

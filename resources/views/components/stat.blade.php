@@ -13,7 +13,7 @@
     <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
             <p class="text-sm font-medium text-slate-500">{{ $label }}</p>
-            <p class="mt-2 truncate text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{{ $value }}</p>
+            <p class="mt-2 text-2xl font-extrabold tracking-tight break-words text-slate-900">{{ $value }}</p>
         </div>
         <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-white shadow-lg {{ $tema }}">
             <x-icon :name="$icon" class="size-5" />
