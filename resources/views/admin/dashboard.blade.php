@@ -3,9 +3,21 @@
         $tren = $pendapatanBulanLalu > 0 ? round(($pendapatanBulanIni - $pendapatanBulanLalu) / $pendapatanBulanLalu * 100) : null;
     @endphp
 
-    <x-page-header judul="Dashboard" sub="Ringkasan operasional gudang UniTip hari ini.">
-        <a href="{{ route('admin.pengambilan') }}" class="btn-primary"><x-icon name="scan" class="size-4" /> Proses pengambilan</a>
-    </x-page-header>
+    <div class="relative mb-8 overflow-hidden rounded-3xl bg-brand-950 p-8 text-white shadow-xl shadow-brand-950/20 sm:p-10">
+        <img src="{{ asset('images/gudang.jpg') }}" alt="" class="absolute inset-0 size-full object-cover object-[center_60%] opacity-70">
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-950 via-brand-950/85 to-brand-950/30"></div>
+        <div class="relative flex flex-wrap items-end justify-between gap-6">
+            <div>
+                <p class="eyebrow text-sun!"><span class="animate-pulse-dot size-2 rounded-full bg-sun"></span> Panel admin gudang</p>
+                <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Halo, {{ \Illuminate\Support\Str::before(auth()->user()->nama, ' ') }}</h1>
+                <p class="mt-3 max-w-lg text-white/70">Ringkasan operasional gudang UniTip hari ini. Ada <span class="font-bold text-sun">{{ $pembayaranPending + $menungguVerifikasi }}</span> hal yang menunggu tindakanmu.</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <a href="{{ route('admin.pengambilan') }}" class="btn-sun px-5 py-3"><x-icon name="scan" class="size-4" /> Proses pengambilan</a>
+                <a href="{{ route('admin.transaksi.index') }}" class="btn-ghost-light px-5 py-3 backdrop-blur"><x-icon name="receipt" class="size-4" /> Semua transaksi</a>
+            </div>
+        </div>
+    </div>
 
     <div class="mb-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <x-stat label="Pembayaran perlu dicek" :value="$pembayaranPending" icon="wallet" warna="amber" :href="route('admin.pembayaran.index')" catatan="Konfirmasi agar titipan diproses" />
@@ -32,7 +44,7 @@
                 <span class="chip-idle"><x-icon name="calendar" class="size-3.5" /> 14 hari</span>
             </div>
             <div class="mt-6 h-72">
-                <canvas data-chart='@json(['type' => 'line', 'labels' => $grafikPendapatan['label'], 'data' => $grafikPendapatan['data']])'></canvas>
+                <canvas data-chart='@json(['type' => 'bar', 'labels' => $grafikPendapatan['label'], 'data' => $grafikPendapatan['data']])'></canvas>
             </div>
         </div>
 
@@ -51,7 +63,7 @@
             <ul class="mt-6 space-y-2.5 text-sm">
                 @foreach ($grafikStatus as $label => $jumlah)
                     <li class="flex items-center justify-between">
-                        <span class="flex items-center gap-2 text-slate-600"><span class="size-2.5 rounded-full" style="background: {{ ['#f59e0b', '#0ea5e9', '#6522f2', '#10b981', '#f43f5e'][$loop->index] }}"></span>{{ $label }}</span>
+                        <span class="flex items-center gap-2 text-slate-600"><span class="size-2.5 rounded-full" style="background: {{ ['#f59e0b', '#0ea5e9', '#2552eb', '#10b981', '#f43f5e'][$loop->index] }}"></span>{{ $label }}</span>
                         <span class="font-bold text-slate-900">{{ $jumlah }}</span>
                     </li>
                 @endforeach

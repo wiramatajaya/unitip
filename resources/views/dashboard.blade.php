@@ -2,16 +2,16 @@
     @php $user = auth()->user(); @endphp
 
     {{-- sapaan --}}
-    <div class="relative mb-8 overflow-hidden rounded-3xl bg-brand-gradient p-8 text-white shadow-xl shadow-brand-600/20 sm:p-10">
-        <div class="absolute inset-0 bg-grid opacity-20 invert"></div>
-        <div class="animate-blob absolute -top-20 -right-10 size-72 rounded-full bg-pink-500/40 blur-3xl"></div>
+    <div class="relative mb-8 overflow-hidden rounded-3xl bg-brand-950 p-8 text-white shadow-xl shadow-brand-950/20 sm:p-10">
+        <img src="{{ asset('images/kardus-kos.jpg') }}" alt="" class="absolute inset-0 size-full object-cover object-[center_40%] opacity-75">
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-950 via-brand-950/85 to-brand-950/20"></div>
         <div class="relative flex flex-wrap items-center justify-between gap-6">
             <div>
-                <p class="text-sm font-semibold text-brand-200">
+                <p class="eyebrow text-sun!">
                     {{ now()->hour < 11 ? 'Selamat pagi' : (now()->hour < 15 ? 'Selamat siang' : (now()->hour < 18 ? 'Selamat sore' : 'Selamat malam')) }} 👋
                 </p>
-                <h1 class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ $user->nama }}</h1>
-                <p class="mt-2 max-w-lg text-brand-100">
+                <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">{{ $user->nama }}</h1>
+                <p class="mt-3 max-w-lg text-white/70">
                     @if ($transaksiAktif->isNotEmpty())
                         Kamu punya {{ $transaksiAktif->count() }} titipan aktif. Semua barangmu kami pantau.
                     @else
@@ -20,8 +20,8 @@
                 </p>
             </div>
             <div class="flex gap-3">
-                <a href="{{ route('transaksi.create') }}" class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-brand-700 shadow-lg transition hover:-translate-y-0.5"><x-icon name="plus" class="size-4" /> Titip barang</a>
-                <a href="{{ route('barang.create') }}" class="inline-flex items-center gap-2 rounded-xl bg-white/15 px-5 py-3 text-sm font-bold text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white/25"><x-icon name="box" class="size-4" /> Tambah barang</a>
+                <a href="{{ route('transaksi.create') }}" class="btn-sun px-5 py-3"><x-icon name="plus" class="size-4" /> Titip barang</a>
+                <a href="{{ route('barang.create') }}" class="btn-ghost-light px-5 py-3 backdrop-blur"><x-icon name="box" class="size-4" /> Tambah barang</a>
             </div>
         </div>
     </div>
