@@ -6,12 +6,11 @@
 <body class="bg-sand font-sans text-slate-800" x-data="{ menu: false, scrolled: false }" x-init="scrolled = window.scrollY > 40" @scroll.window="scrolled = window.scrollY > 40">
 
     {{-- ================= NAVBAR ================= --}}
-    <header :class="scrolled || menu ? 'bg-white/90 shadow-sm shadow-slate-900/5 backdrop-blur-xl' : 'bg-transparent'" class="fixed inset-x-0 top-0 z-50 transition duration-300">
+    <header :class="scrolled || menu ? 'border-white/10 bg-brand-950/85 shadow-lg shadow-brand-950/30 backdrop-blur-xl' : 'border-transparent bg-transparent'" class="fixed inset-x-0 top-0 z-50 border-b transition duration-300">
         <nav class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-            <div x-show="!scrolled && !menu"><x-logo light /></div>
-            <div x-show="scrolled || menu" x-cloak><x-logo /></div>
+            <x-logo light />
 
-            <div :class="scrolled ? 'text-slate-600' : 'text-white/80'" class="hidden items-center gap-8 text-sm font-semibold md:flex">
+            <div class="hidden items-center gap-8 text-sm font-semibold text-white/80 md:flex">
                 <a href="#cara-kerja" class="transition hover:text-sun">Cara kerja</a>
                 <a href="#keamanan" class="transition hover:text-sun">Keamanan</a>
                 <a href="#tarif" class="transition hover:text-sun">Tarif</a>
@@ -21,23 +20,23 @@
                 @auth
                     <a href="{{ route('dashboard') }}" class="btn-sun">Buka dashboard <x-icon name="arrow-right" class="size-4" /></a>
                 @else
-                    <a href="{{ route('login') }}" :class="scrolled ? 'text-slate-700 hover:bg-slate-100' : 'text-white hover:bg-white/10'" class="rounded-xl px-4 py-2.5 text-sm font-semibold transition">Masuk</a>
+                    <a href="{{ route('login') }}" class="rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10">Masuk</a>
                     <a href="{{ route('register') }}" class="btn-sun">Daftar gratis</a>
                 @endauth
             </div>
-            <button @click="menu = !menu" :class="scrolled || menu ? 'text-slate-700' : 'text-white'" class="p-2 md:hidden" aria-label="Menu"><x-icon name="menu" /></button>
+            <button @click="menu = !menu" class="p-2 text-white md:hidden" aria-label="Menu"><x-icon name="menu" /></button>
         </nav>
-        <div x-show="menu" x-cloak x-transition class="border-t border-slate-100 bg-white px-6 py-4 md:hidden">
-            <div class="flex flex-col gap-3 text-sm font-semibold text-slate-700">
+        <div x-show="menu" x-cloak x-transition class="border-t border-white/10 px-6 py-4 md:hidden">
+            <div class="flex flex-col gap-3 text-sm font-semibold text-white/80">
                 <a href="#cara-kerja" @click="menu = false">Cara kerja</a>
                 <a href="#keamanan" @click="menu = false">Keamanan</a>
                 <a href="#tarif" @click="menu = false">Tarif</a>
                 <a href="#faq" @click="menu = false">FAQ</a>
                 @auth
-                    <a href="{{ route('dashboard') }}" class="btn-primary mt-2">Buka dashboard</a>
+                    <a href="{{ route('dashboard') }}" class="btn-sun mt-2">Buka dashboard</a>
                 @else
-                    <a href="{{ route('login') }}" class="btn-secondary mt-2">Masuk</a>
-                    <a href="{{ route('register') }}" class="btn-primary">Daftar gratis</a>
+                    <a href="{{ route('login') }}" class="btn-ghost-light mt-2">Masuk</a>
+                    <a href="{{ route('register') }}" class="btn-sun">Daftar gratis</a>
                 @endauth
             </div>
         </div>
@@ -124,100 +123,102 @@
     </section>
 
     {{-- ================= PITA BARANG ================= --}}
-    <div class="overflow-hidden bg-sun py-4 text-brand-950">
-        <div class="animate-marquee flex w-max gap-10 font-display text-lg font-semibold whitespace-nowrap">
-            @for ($r = 0; $r < 2; $r++)
-                @foreach (['Koper', 'Kardus buku', 'Kasur lipat', 'Kulkas mini', 'Rice cooker', 'Monitor', 'Kipas angin', 'Lemari plastik', 'Sepeda lipat', 'Dispenser', 'Rak buku', 'Printer'] as $item)
-                    <span class="flex items-center gap-10">{{ $item }} <x-icon name="box" class="size-5 opacity-50" /></span>
-                @endforeach
-            @endfor
+    <div class="relative overflow-hidden rounded-b-[2.5rem] bg-brand-950 bg-[radial-gradient(ellipse_55%_35%_at_0%_100%,rgb(59_110_246/0.35),transparent_70%)] text-white lg:rounded-b-[4rem]">
+        <div class="relative -mx-4 mt-10 -rotate-1 bg-sun py-4 text-brand-950 shadow-2xl shadow-black/30">
+            <div class="animate-marquee flex w-max gap-10 font-display text-lg font-semibold whitespace-nowrap">
+                @for ($r = 0; $r < 2; $r++)
+                    @foreach (['Koper', 'Kardus buku', 'Kasur lipat', 'Kulkas mini', 'Rice cooker', 'Monitor', 'Kipas angin', 'Lemari plastik', 'Sepeda lipat', 'Dispenser', 'Rak buku', 'Printer'] as $item)
+                        <span class="flex items-center gap-10">{{ $item }} <x-icon name="box" class="size-5 opacity-50" /></span>
+                    @endforeach
+                @endfor
+            </div>
         </div>
-    </div>
 
-    {{-- ================= CARA KERJA ================= --}}
-    <section id="cara-kerja" class="scroll-mt-20 py-24 lg:py-32">
-        <div class="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2">
-            <div class="reveal relative">
-                <img src="{{ asset('images/kardus-kos.jpg') }}" alt="Kardus barang di kamar kos" loading="lazy" class="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-2xl shadow-brand-950/20">
-                <div class="absolute -right-4 bottom-10 max-w-[15rem] rounded-2xl bg-white p-5 shadow-2xl sm:-right-10">
-                    <div class="flex items-center gap-3">
-                        <span class="grid size-11 place-items-center rounded-xl bg-brand-600 text-white"><x-icon name="truck" /></span>
-                        <div>
-                            <p class="text-xs text-slate-500">Dijemput petugas</p>
-                            <p class="font-display text-lg font-semibold text-slate-900"><x-rupiah :value="$ongkosJemput" />/km</p>
+        {{-- ================= CARA KERJA ================= --}}
+        <section id="cara-kerja" class="scroll-mt-20 py-24 lg:py-32">
+            <div class="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2">
+                <div class="reveal relative">
+                    <img src="{{ asset('images/kardus-kos.jpg') }}" alt="Kardus barang di kamar kos" loading="lazy" class="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-2xl shadow-black/40 ring-1 ring-white/10">
+                    <div class="absolute -right-4 bottom-10 max-w-[15rem] rounded-2xl bg-white p-5 shadow-2xl sm:-right-10">
+                        <div class="flex items-center gap-3">
+                            <span class="grid size-11 place-items-center rounded-xl bg-brand-600 text-white"><x-icon name="truck" /></span>
+                            <div>
+                                <p class="text-xs text-slate-500">Dijemput petugas</p>
+                                <p class="font-display text-lg font-semibold text-slate-900"><x-rupiah :value="$ongkosJemput" />/km</p>
+                            </div>
                         </div>
                     </div>
+                    <div class="absolute -top-6 left-8 rounded-2xl bg-sun px-5 py-4 text-brand-950 shadow-2xl">
+                        <p class="font-display text-3xl font-bold">4</p>
+                        <p class="text-xs font-semibold text-brand-950/70">langkah saja</p>
+                    </div>
                 </div>
-                <div class="absolute -top-6 left-8 rounded-2xl bg-brand-950 px-5 py-4 text-white shadow-2xl">
-                    <p class="font-display text-3xl font-bold text-sun">4</p>
-                    <p class="text-xs text-white/60">langkah saja</p>
+
+                <div>
+                    <p class="eyebrow reveal text-sun!">Cara kerja</p>
+                    <h2 class="reveal mt-3 text-4xl font-bold tracking-tight md:text-5xl">Empat langkah,<br>barang aman.</h2>
+                    <p class="reveal mt-4 max-w-lg text-lg text-white/70">Semua dari ponselmu. Tidak perlu antre, tidak perlu nota kertas.</p>
+
+                    <ol class="mt-10 space-y-3">
+                        @foreach ([
+                            ['id-card', 'Daftar & verifikasi', 'Buat akun lalu unggah KTM/KTP. Admin memverifikasi dalam hitungan jam.'],
+                            ['box', 'Ajukan titipan', 'Pilih barang, tanggal ambil, dan antar sendiri atau minta dijemput.'],
+                            ['wallet', 'Bayar & serahkan', 'Bayar via transfer/QRIS, petugas memotret kondisi barang saat masuk.'],
+                            ['qr', 'Ambil pakai QR', 'Tunjukkan kode QR di gudang. Barang langsung diserahkan.'],
+                        ] as $i => [$ikon, $judul, $teks])
+                            <li class="reveal group flex gap-5 rounded-2xl border border-white/10 bg-white/[0.05] p-4 transition hover:border-sun/40 hover:bg-white/[0.09]" style="--delay: {{ $i * 90 }}ms">
+                                <span class="relative grid size-14 shrink-0 place-items-center rounded-2xl bg-white/10 text-sun transition group-hover:bg-sun group-hover:text-brand-950">
+                                    <x-icon :name="$ikon" class="size-6" />
+                                    <span class="absolute -top-2 -right-2 grid size-6 place-items-center rounded-full bg-sun font-display text-xs font-bold text-brand-950">{{ $i + 1 }}</span>
+                                </span>
+                                <div>
+                                    <h3 class="text-lg font-semibold">{{ $judul }}</h3>
+                                    <p class="mt-1 text-sm leading-relaxed text-white/65">{{ $teks }}</p>
+                                </div>
+                            </li>
+                        @endforeach
+                    </ol>
                 </div>
             </div>
+        </section>
 
-            <div>
-                <p class="eyebrow reveal">Cara kerja</p>
-                <h2 class="reveal mt-3 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">Empat langkah,<br>barang aman.</h2>
-                <p class="reveal mt-4 max-w-lg text-lg text-slate-600">Semua dari ponselmu. Tidak perlu antre, tidak perlu nota kertas.</p>
+        {{-- ================= KEAMANAN / GUDANG ================= --}}
+        <section id="keamanan" class="relative scroll-mt-20 pt-8 pb-24 lg:pb-32">
+            <div class="relative mx-auto max-w-7xl px-6">
+                <div class="flex flex-wrap items-end justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <p class="eyebrow reveal text-sun!">Kenapa UniTip</p>
+                        <h2 class="reveal mt-3 text-4xl font-bold tracking-tight md:text-5xl">Dibuat untuk ritme hidup mahasiswa.</h2>
+                    </div>
+                    <p class="reveal max-w-sm text-white/60">Gudang tertutup, setiap barang tercatat, dan semua bisa kamu pantau dari aplikasi.</p>
+                </div>
 
-                <ol class="mt-10 space-y-3">
+                <div class="mt-14 grid auto-rows-[minmax(12rem,auto)] gap-4 md:grid-cols-4">
+                    <div class="reveal group relative overflow-hidden rounded-3xl md:col-span-2 md:row-span-2">
+                        <img src="{{ asset('images/gudang.jpg') }}" alt="Rak gudang penyimpanan" loading="lazy" class="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105">
+                        <div class="photo-shade absolute inset-0"></div>
+                        <div class="relative flex h-full min-h-[24rem] flex-col justify-end p-8">
+                            <span class="grid size-12 place-items-center rounded-2xl bg-sun text-brand-950"><x-icon name="shield-check" /></span>
+                            <h3 class="mt-5 text-3xl font-semibold">Aman & terdokumentasi</h3>
+                            <p class="mt-2 max-w-md text-white/75">Setiap barang difoto saat masuk gudang. Hanya pemilik dengan kode QR yang valid yang bisa mengambil barang.</p>
+                        </div>
+                    </div>
                     @foreach ([
-                        ['id-card', 'Daftar & verifikasi', 'Buat akun lalu unggah KTM/KTP. Admin memverifikasi dalam hitungan jam.'],
-                        ['box', 'Ajukan titipan', 'Pilih barang, tanggal ambil, dan antar sendiri atau minta dijemput.'],
-                        ['wallet', 'Bayar & serahkan', 'Bayar via transfer/QRIS, petugas memotret kondisi barang saat masuk.'],
-                        ['qr', 'Ambil pakai QR', 'Tunjukkan kode QR di gudang. Barang langsung diserahkan.'],
+                        ['truck', 'Antar-jemput', 'Petugas jemput ke kosmu, biaya dihitung per km.'],
+                        ['zap', 'Biaya otomatis', 'Harga dihitung dari ukuran, berat, dan lama titip.'],
+                        ['refresh', 'Bisa diperpanjang', 'Rencana berubah? Perpanjang langsung dari aplikasi.'],
+                        ['bell', 'Status real-time', 'Pantau titipan dari diajukan sampai diambil.'],
                     ] as $i => [$ikon, $judul, $teks])
-                        <li class="reveal group flex gap-5 rounded-2xl border border-transparent p-4 transition hover:border-slate-200 hover:bg-white hover:shadow-lg hover:shadow-slate-900/5" style="--delay: {{ $i * 90 }}ms">
-                            <span class="relative grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
-                                <x-icon :name="$ikon" class="size-6" />
-                                <span class="absolute -top-2 -right-2 grid size-6 place-items-center rounded-full bg-sun font-display text-xs font-bold text-brand-950">{{ $i + 1 }}</span>
-                            </span>
-                            <div>
-                                <h3 class="text-lg font-semibold text-slate-900">{{ $judul }}</h3>
-                                <p class="mt-1 text-sm leading-relaxed text-slate-600">{{ $teks }}</p>
-                            </div>
-                        </li>
+                        <div class="reveal rounded-3xl border border-white/10 bg-white/[0.04] p-7 transition hover:-translate-y-1 hover:border-sun/40 hover:bg-white/[0.07]" style="--delay: {{ $i * 80 }}ms">
+                            <span class="grid size-11 place-items-center rounded-xl bg-white/10 text-sun"><x-icon :name="$ikon" /></span>
+                            <h3 class="mt-5 text-xl font-semibold">{{ $judul }}</h3>
+                            <p class="mt-2 text-sm text-white/60">{{ $teks }}</p>
+                        </div>
                     @endforeach
-                </ol>
-            </div>
-        </div>
-    </section>
-
-    {{-- ================= KEAMANAN / GUDANG ================= --}}
-    <section id="keamanan" class="bg-campus relative scroll-mt-20 overflow-hidden py-24 text-white lg:py-32">
-        <div class="relative mx-auto max-w-7xl px-6">
-            <div class="flex flex-wrap items-end justify-between gap-6">
-                <div class="max-w-2xl">
-                    <p class="eyebrow reveal text-sun!">Kenapa UniTip</p>
-                    <h2 class="reveal mt-3 text-4xl font-bold tracking-tight md:text-5xl">Dibuat untuk ritme hidup mahasiswa.</h2>
                 </div>
-                <p class="reveal max-w-sm text-white/60">Gudang tertutup, setiap barang tercatat, dan semua bisa kamu pantau dari aplikasi.</p>
             </div>
-
-            <div class="mt-14 grid auto-rows-[minmax(12rem,auto)] gap-4 md:grid-cols-4">
-                <div class="reveal group relative overflow-hidden rounded-3xl md:col-span-2 md:row-span-2">
-                    <img src="{{ asset('images/gudang.jpg') }}" alt="Rak gudang penyimpanan" loading="lazy" class="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105">
-                    <div class="photo-shade absolute inset-0"></div>
-                    <div class="relative flex h-full min-h-[24rem] flex-col justify-end p-8">
-                        <span class="grid size-12 place-items-center rounded-2xl bg-sun text-brand-950"><x-icon name="shield-check" /></span>
-                        <h3 class="mt-5 text-3xl font-semibold">Aman & terdokumentasi</h3>
-                        <p class="mt-2 max-w-md text-white/75">Setiap barang difoto saat masuk gudang. Hanya pemilik dengan kode QR yang valid yang bisa mengambil barang.</p>
-                    </div>
-                </div>
-                @foreach ([
-                    ['truck', 'Antar-jemput', 'Petugas jemput ke kosmu, biaya dihitung per km.'],
-                    ['zap', 'Biaya otomatis', 'Harga dihitung dari ukuran, berat, dan lama titip.'],
-                    ['refresh', 'Bisa diperpanjang', 'Rencana berubah? Perpanjang langsung dari aplikasi.'],
-                    ['bell', 'Status real-time', 'Pantau titipan dari diajukan sampai diambil.'],
-                ] as $i => [$ikon, $judul, $teks])
-                    <div class="reveal rounded-3xl border border-white/10 bg-white/[0.04] p-7 transition hover:-translate-y-1 hover:border-sun/40 hover:bg-white/[0.07]" style="--delay: {{ $i * 80 }}ms">
-                        <span class="grid size-11 place-items-center rounded-xl bg-white/10 text-sun"><x-icon :name="$ikon" /></span>
-                        <h3 class="mt-5 text-xl font-semibold">{{ $judul }}</h3>
-                        <p class="mt-2 text-sm text-white/60">{{ $teks }}</p>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
+        </section>
+    </div>
 
     {{-- ================= TARIF ================= --}}
     <section id="tarif" class="scroll-mt-20 py-24 lg:py-32">
